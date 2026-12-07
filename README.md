@@ -14,9 +14,24 @@
 
 <p align="center"><a href="README.ko.md">한국어</a></p>
 
-![Three phone screens: choosing the rooms of your home, the answer for a lost hammer with the workshop ranked first, and the red "this guess may be wrong" note above the green privacy promise](docs/demo.png)
+<p align="center">
+  <img src="docs/demo.gif" alt="The app in action: pick the rooms of your home, type a lost hammer, and get the rooms ranked with the exact spots to check first" width="430">
+</p>
 
-<p align="center"><b>Try it:</b> https://chodingcoder.github.io/where-did-i-put-it/</p>
+<p align="center"><b>Try it:</b> <a href="https://chodingcoder.github.io/where-did-i-put-it/">chodingcoder.github.io/where-did-i-put-it</a></p>
+
+## Quick start
+
+| | |
+|---|---|
+| **Use it now** | Open https://chodingcoder.github.io/where-did-i-put-it/ in any browser. No install, no sign-up. |
+| **Put it on your phone** | Open that link, then **Chrome → Install app** (Android) or **Share → Add to Home Screen** (iPhone). It opens offline afterwards. |
+| **Run it yourself** | `git clone https://github.com/chodingcoder/where-did-i-put-it.git && cd where-did-i-put-it && npm start` → http://127.0.0.1:8080/. No build step, no dependencies, Node 20+. |
+| **Check it works** | `npm test` — 46 tests. |
+
+Then: tap the rooms you have → type what you lost → check the spots in order.
+
+![Three phone screens: choosing the rooms of your home, the answer for a lost hammer with the workshop ranked first, and the red "this guess may be wrong" note above the green privacy promise](docs/demo.png)
 
 ## How it works
 

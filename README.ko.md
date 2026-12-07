@@ -14,9 +14,24 @@
 
 <p align="center"><a href="README.md">English</a></p>
 
-![휴대폰 화면 세 장: 우리 집 방 고르기, 망치를 찾았을 때 작업실이 1순위로 나온 답, 빨간 "틀릴 확률도 있습니다"와 연두색 "안심하세요! 당신의 정보는 보호받습니다!"](docs/demo.png)
+<p align="center">
+  <img src="docs/demo.gif" alt="실행 장면: 우리 집 방을 고르고, 잃어버린 망치를 적으면 방마다 순위와 뒤져 볼 자리를 알려 줍니다" width="430">
+</p>
 
-<p align="center"><b>써 보기:</b> https://chodingcoder.github.io/where-did-i-put-it/</p>
+<p align="center"><b>써 보기:</b> <a href="https://chodingcoder.github.io/where-did-i-put-it/">chodingcoder.github.io/where-did-i-put-it</a></p>
+
+## 빠른 시작
+
+| | |
+|---|---|
+| **바로 쓰기** | https://chodingcoder.github.io/where-did-i-put-it/ 를 브라우저로 열면 끝. 설치·가입 없음. |
+| **휴대폰 앱처럼** | 위 주소를 열고 **크롬 → 앱 설치**(안드로이드) 또는 **공유 → 홈 화면에 추가**(아이폰). 그 뒤로는 인터넷 없이 열립니다. |
+| **직접 돌리기** | `git clone https://github.com/chodingcoder/where-did-i-put-it.git && cd where-did-i-put-it && npm start` → http://127.0.0.1:8080/. 빌드 없음, 의존성 없음, Node 20 이상. |
+| **잘 되는지 확인** | `npm test` — 시험 46개. |
+
+쓰는 순서: 우리 집 방을 누르고 → 잃어버린 물건을 적으면 → 뒤져 볼 자리가 순서대로 나옵니다.
+
+![휴대폰 화면 세 장: 우리 집 방 고르기, 망치를 찾았을 때 작업실이 1순위로 나온 답, 빨간 "틀릴 확률도 있습니다"와 연두색 "안심하세요! 당신의 정보는 보호받습니다!"](docs/demo.png)
 
 ## 이렇게 씁니다
 
