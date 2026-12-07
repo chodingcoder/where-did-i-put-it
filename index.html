@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Nothing on this page may talk to the network: no connections, no outside scripts, styles, fonts or images. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>어디 뒀더라? · Where did I put it?</title>
+  <meta name="description" content="잃어버린 물건 이름을 적으면 우리 집 어느 방에 있을지 짚어 줍니다. Type what you lost and get a ranked guess of which room it is in. Works offline; nothing leaves your device.">
+  <meta name="theme-color" content="#FBF6EC">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">본문으로 건너뛰기</a>
+
+  <header class="top">
+    <div class="brand">
+      <img class="brand-icon" src="icons/icon.svg" alt="" width="40" height="40">
+      <div>
+        <p class="brand-name" data-i18n="appName">어디 뒀더라?</p>
+        <p class="brand-tag" data-i18n="tagline">잃어버린 물건이 어디 있을지 같이 짚어 봐요.</p>
+      </div>
+    </div>
+    <button type="button" id="lang" class="lang-btn">English</button>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <noscript>
+      <p class="card">이 앱은 자바스크립트가 켜져 있어야 움직여요. · This app needs JavaScript turned on.</p>
+    </noscript>
+
+    <!-- 1. Rooms: shown on the first visit, and again from "방 고치기". -->
+    <section id="view-rooms" class="view" aria-labelledby="rooms-title" hidden>
+      <h1 id="rooms-title" tabindex="-1">우리 집에는 어떤 방이 있나요?</h1>
+      <p class="sub" data-i18n="roomsSub"></p>
+
+      <div class="card">
+        <h2 class="label" data-i18n="roomsPresets"></h2>
+        <div id="preset-list" class="chips" role="group" aria-labelledby="rooms-title"></div>
+
+        <form id="room-form" class="room-form" autocomplete="off">
+          <label class="label" for="room-input" data-i18n="roomsCustomLabel"></label>
+          <div class="row">
+            <input id="room-input" type="text" maxlength="60" enterkeyhint="done" data-i18n-ph="roomsCustomPlaceholder">
+            <button type="submit" class="btn" data-i18n="roomsAdd"></button>
+          </div>
+        </form>
+        <p id="room-msg" class="hint" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="card">
+        <h2 class="label"><span data-i18n="roomsMine"></span> <span id="room-count" class="count"></span></h2>
+        <p id="room-none" class="empty" data-i18n="roomsNone"></p>
+        <ul id="room-list" class="my-rooms"></ul>
+        <p class="hint" data-i18n="roomsMore"></p>
+      </div>
+
+      <button type="button" id="rooms-done" class="btn primary wide"></button>
+      <p id="rooms-need" class="hint warn" role="alert" hidden data-i18n="roomsNeedOne"></p>
+    </section>
+
+    <!-- 2. Search and answer. -->
+    <section id="view-search" class="view" aria-labelledby="search-title" hidden>
+      <h1 id="search-title" data-i18n="searchTitle">무엇을 잃어버렸나요?</h1>
+
+      <form id="search-form" class="search-form" role="search" autocomplete="off">
+        <label class="sr-only" for="q" data-i18n="searchLabel"></label>
+        <div class="row">
+          <input id="q" type="search" maxlength="60" enterkeyhint="search" autocapitalize="off" spellcheck="false" data-i18n-ph="searchPlaceholder">
+          <button type="submit" class="btn primary" data-i18n="searchButton"></button>
+        </div>
+        <div id="suggest" class="suggest" hidden></div>
+        <p id="search-msg" class="hint warn" role="alert" hidden data-i18n="searchEmpty"></p>
+      </form>
+
+      <p class="home-strip">
+        <span class="home-label" data-i18n="searchHome"></span>
+        <span id="home-rooms"></span>
+        <button type="button" id="edit-rooms" class="link-btn" data-i18n="searchEditRooms"></button>
+      </p>
+
+      <div id="starter">
+        <h2 class="label" data-i18n="searchPopular"></h2>
+        <div id="popular" class="chips"></div>
+        <div id="recent-wrap" hidden>
+          <h2 class="label"><span data-i18n="searchRecent"></span>
+            <button type="button" id="clear-recent" class="link-btn" data-i18n="searchClearRecent"></button></h2>
+          <div id="recent" class="chips"></div>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden>
+        <h2 id="result-heading" tabindex="-1"></h2>
+        <p id="result-note" class="note" hidden></p>
+        <p id="result-saved" class="saved" role="status" hidden></p>
+        <ol id="result-cards" class="cards"></ol>
+        <button type="button" id="more-rooms" class="btn ghost wide" hidden></button>
+        <p id="disclaimer" class="disclaimer" data-i18n="resultDisclaimer">틀릴 확률도 있습니다</p>
+        <div id="result-tips" class="tips" hidden>
+          <h3 data-i18n="resultTips"></h3>
+          <ul id="tip-list"></ul>
+        </div>
+        <button type="button" id="search-again" class="btn ghost wide" data-i18n="resultAgain"></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="privacy">
+      <p class="privacy-head" data-i18n="privacyHeadline">안심하세요! 당신의 정보는 보호받습니다!</p>
+      <p class="privacy-detail" data-i18n="privacyDetail">방 이름과 검색한 물건은 이 기기 안에만 저장되고, 어디로도 보내지 않습니다.</p>
+      <p id="no-storage" class="privacy-detail" hidden data-i18n="footerNoStorage"></p>
+    </div>
+    <p id="know" class="know"></p>
+    <div class="clear-box">
+      <button type="button" id="clear-all" class="link-btn" data-i18n="footerClear"></button>
+      <div id="clear-confirm" class="confirm" hidden>
+        <p data-i18n="footerClearAsk"></p>
+        <button type="button" id="clear-yes" class="btn danger" data-i18n="footerClearYes"></button>
+        <button type="button" id="clear-no" class="btn ghost" data-i18n="footerClearNo"></button>
+      </div>
+      <p id="clear-msg" class="hint" role="status" aria-live="polite"></p>
+    </div>
+    <p class="version">where-did-i-put-it <span id="version"></span></p>
+  </footer>
+
+  <script src="js/core.js" defer></script>
+  <script src="js/data/places.js" defer></script>
+  <script src="js/data/categories.js" defer></script>
+  <script src="js/data/keywords.js" defer></script>
+  <script src="js/data/items-core.js" defer></script>
+  <script src="js/data/items-family-misc.js" defer></script>
+  <script src="js/data/items-kitchen-home.js" defer></script>
+  <script src="js/data/items-tech-office.js" defer></script>
+  <script src="js/data/items-tools-outdoor.js" defer></script>
+  <script src="js/data/items-wear-care.js" defer></script>
+  <script src="js/engine.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

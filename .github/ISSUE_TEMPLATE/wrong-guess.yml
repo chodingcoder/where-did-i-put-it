@@ -1,0 +1,36 @@
+name: The guess was wrong · 답이 틀렸어요
+description: Tell us what you typed and where the thing really was. · 무엇을 적었고 실제로 어디 있었는지 알려 주세요.
+labels: [knowledge]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! Reports like this are how the app gets smarter.
+        Please do not include anything personal. Room names like "study" or "작은방" are enough.
+  - type: input
+    id: typed
+    attributes:
+      label: What you typed · 적은 말
+      placeholder: "e.g. 줄자 / tape measure"
+    validations:
+      required: true
+  - type: input
+    id: rooms
+    attributes:
+      label: Your rooms · 우리 집 방
+      placeholder: "e.g. 거실, 안방, 주방, 베란다 / living room, bedroom, kitchen, garage"
+    validations:
+      required: true
+  - type: input
+    id: answer
+    attributes:
+      label: Where the app sent you first · 앱이 1순위로 알려 준 곳
+    validations:
+      required: true
+  - type: input
+    id: truth
+    attributes:
+      label: Where it really was · 실제로 있던 곳
+      placeholder: "room and spot, e.g. 현관 신발장 위 / top of the shoe cabinet by the door"
+    validations:
+      required: true

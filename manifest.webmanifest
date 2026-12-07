@@ -1,0 +1,19 @@
+{
+  "name": "어디 뒀더라? · Where did I put it?",
+  "short_name": "어디 뒀더라?",
+  "description": "잃어버린 물건이 우리 집 어느 방에 있을지 짚어 줍니다. A ranked guess of which room your lost thing is in. Offline and private.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbf6ec",
+  "theme_color": "#fbf6ec",
+  "lang": "ko",
+  "categories": ["utilities", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

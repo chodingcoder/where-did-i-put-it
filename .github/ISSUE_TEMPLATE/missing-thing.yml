@@ -1,0 +1,21 @@
+name: It does not know this thing or room · 모르는 물건·방이 있어요
+description: A thing, a nickname or a room name the app did not understand. · 앱이 못 알아들은 물건·별명·방 이름
+labels: [knowledge]
+body:
+  - type: input
+    id: word
+    attributes:
+      label: The word you typed · 적은 말
+    validations:
+      required: true
+  - type: input
+    id: meaning
+    attributes:
+      label: What it is · 무엇인가요
+      placeholder: "e.g. another name for a stapler / 호치키스의 다른 이름"
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where it usually lives (optional) · 보통 어디 있나요 (선택)

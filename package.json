@@ -1,0 +1,25 @@
+{
+  "name": "where-did-i-put-it",
+  "version": "0.1.0",
+  "description": "Type what you lost and get a ranked guess of which room it is in. A private, offline, dependency-free web app in Korean and English.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test",
+    "stats": "node scripts/stats.js",
+    "dedupe": "node scripts/dedupe-items.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "lost-and-found",
+    "find-my-stuff",
+    "pwa",
+    "offline",
+    "privacy",
+    "vanilla-js",
+    "korean"
+  ]
+}

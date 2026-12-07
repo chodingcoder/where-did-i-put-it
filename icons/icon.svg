@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="A little house with a magnifying glass">
+  <rect width="512" height="512" rx="112" fill="#fbf6ec"/>
+  <path d="M112 250 256 124l144 126v138a26 26 0 0 1-26 26H138a26 26 0 0 1-26-26Z" fill="#f5a03c"/>
+  <path d="M84 262 256 110l172 152" fill="none" stroke="#b45309" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M292 346l58 58" stroke="#3b2f25" stroke-width="30" stroke-linecap="round"/>
+  <circle cx="246" cy="300" r="64" fill="#fffaf0" stroke="#3b2f25" stroke-width="22"/>
+  <path d="M226 284a21 21 0 1 1 33 17c-9 6-13 11-13 21" fill="none" stroke="#4e9a06" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="246" cy="342" r="9" fill="#4e9a06"/>
+</svg>
