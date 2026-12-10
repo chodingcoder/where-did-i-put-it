@@ -73,7 +73,7 @@ The first screen says so in green, and the code keeps the promise:
 - Your rooms, your searches and what you found where are saved **only in your browser** (`localStorage`). There is no account, no server, no analytics, no ads, no outside fonts or scripts.
 - The page carries a Content-Security-Policy with `connect-src 'none'`: even a bug could not send your data anywhere, because the browser itself refuses the connection.
 - This is tested, not just promised. [`test/privacy.test.js`](test/privacy.test.js) fails the build if any network call, outside address or inline script ever appears.
-- **Erase all my data** at the bottom of the page wipes everything in one tap.
+- **Erase all my data** at the bottom of the page wipes everything after you confirm with **Erase everything**.
 
 One honest footnote: when the app is opened from a website, that site's host sees an ordinary page request, as with any website. Nothing you type is part of it. After the first visit the app runs from your device and needs no network at all.
 
@@ -91,9 +91,13 @@ Open the site, then:
 
 It then opens like any other app, with no internet.
 
+## Built with
+
+HTML, CSS and plain JavaScript, with no libraries or frameworks. The local server and tests use Node.js built-ins.
+
 ## Run it yourself
 
-No build step and nothing to install.
+No build step and nothing to install. Use Node 20+ for the local server and development commands.
 
 ```bash
 git clone https://github.com/chodingcoder/where-did-i-put-it.git
@@ -101,11 +105,26 @@ cd where-did-i-put-it
 npm start          # http://127.0.0.1:8080/
 ```
 
+The server listens only on `127.0.0.1`. Set the `PORT` environment variable to change the default port of `8080`.
+
 Or just double-click `index.html`; it works straight from the disk. (Installing as an app and offline caching need the `npm start` address or a real website.)
+
+### Development
 
 ```bash
 npm test           # 46 tests, Node 20+, no dependencies
 npm run stats      # how much the app knows
+```
+
+The stats command reports:
+
+```text
+things      2,672
+names       20,006
+categories  68
+spots       175
+room kinds  21
+tips        58
 ```
 
 ## Teach it something
@@ -126,7 +145,7 @@ Korean names, English names, and the kind of thing it is. The first name is the 
 
 ## How the guess is made
 
-1. **Understand the words.** Exact name → cleaned-up sentence → spelling slip → part of a longer phrase → keyword for the kind of thing → wrong keyboard language. The answer always says which of these happened.
+1. **Understand the words.** Exact name → cleaned-up sentence → spelling slip → part of a longer phrase → keyword for the kind of thing → wrong keyboard language. The answer explains spelling slips, partial matches, category guesses and wrong keyboard language.
 2. **Score your rooms.** Each kind of thing has a weight from 0 to 10 for each kind of room, and individual things can override it. Two rooms of the same kind share that kind's odds.
 3. **Add what you taught it.** A room where you found this thing before jumps ahead, and the spot you found it in is listed first. Other things of the same kind get a small nudge too.
 4. **Pick the spots.** The thing's own habits, then its kind's habits in that room, then the room's usual hiding places.
